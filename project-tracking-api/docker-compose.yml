@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: project_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 12345
+      POSTGRES_DB: project_db
+    # Kompüterdə 5433 portundan istifadə edirik ki, task-management-api-nin
+    # PostgreSQL-i (5432) ilə toqquşmasın. Konteynerin içində port yenə 5432-dir.
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
